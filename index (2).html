@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06091a" />
+  <title>Nidhi's Safe Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06091a;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-strong: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.1);
+      --blue: #7eb8f7;
+      --pink: #f5a8c8;
+      --text: #f0eee8;
+      --muted: #8a9ab5;
+      --shadow-blue: rgba(126, 184, 247, 0.15);
+      --shadow-pink: rgba(245, 168, 200, 0.12);
+      --max: 1120px;
+      --ease: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: rgba(126, 184, 247, 0.7) rgba(255, 255, 255, 0.04);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(126, 184, 247, 0.2), transparent 34rem),
+        radial-gradient(circle at 18% 38%, rgba(245, 168, 200, 0.12), transparent 26rem),
+        radial-gradient(circle at 82% 70%, rgba(126, 184, 247, 0.1), transparent 24rem),
+        var(--bg);
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.7), transparent 76%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto 8% -18rem 8%;
+      height: 32rem;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(126, 184, 247, 0.18), transparent 70%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    ::selection {
+      background: rgba(126, 184, 247, 0.35);
+      color: var(--text);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--blue), var(--pink));
+      border: 2px solid var(--bg);
+      border-radius: 999px;
+    }
+
+    a,
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -10vh;
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      color: var(--color);
+      opacity: 0;
+      filter: drop-shadow(0 0 10px currentColor);
+      animation: floatUp var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    .particle::before {
+      content: var(--shape);
+      display: block;
+      transform: rotate(var(--rotate));
+      font-size: var(--size);
+      line-height: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.75);
+        opacity: 0;
+      }
+      10%,
+      70% {
+        opacity: var(--opacity);
+      }
+      100% {
+        transform: translate3d(var(--drift), -116vh, 0) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      z-index: 20;
+      width: min(calc(100% - 24px), 970px);
+      transform: translate(-50%, -18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ease), transform var(--ease);
+    }
+
+    .site-nav.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(6, 9, 26, 0.7);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 70px rgba(0, 0, 0, 0.28);
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 15px;
+      color: var(--muted);
+      background: transparent;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color var(--ease), background var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+      border-color: rgba(126, 184, 247, 0.42);
+      background: rgba(126, 184, 247, 0.12);
+      box-shadow: 0 0 20px rgba(126, 184, 247, 0.15);
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      padding: 90px 22px 120px;
+      text-align: center;
+    }
+
+    .hero-content {
+      width: min(880px, 100%);
+      animation: fadeSlideUp 1s ease both;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 9px 15px;
+      border: 1px solid rgba(126, 184, 247, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--muted);
+      backdrop-filter: blur(16px);
+      font-size: 0.95rem;
+    }
+
+    .hero h1 {
+      min-height: clamp(9.4rem, 18vw, 15.6rem);
+      font-size: clamp(3.25rem, 10vw, 7.2rem);
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .typing-caret {
+      display: inline-block;
+      width: 0.08em;
+      min-height: 0.88em;
+      margin-left: 0.08em;
+      background: var(--blue);
+      vertical-align: -0.08em;
+      animation: blink 0.8s step-end infinite;
+      box-shadow: 0 0 18px rgba(126, 184, 247, 0.6);
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .hero-subtitle {
+      max-width: 620px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.1vw, 1.28rem);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(126, 184, 247, 0.28);
+      border-radius: 999px;
+      color: var(--blue);
+      background: rgba(255, 255, 255, 0.04);
+      text-decoration: none;
+      animation: bob 2s ease-in-out infinite;
+      backdrop-filter: blur(16px);
+      transition: border-color var(--ease), box-shadow var(--ease), transform var(--ease);
+    }
+
+    .scroll-cue:hover {
+      border-color: rgba(126, 184, 247, 0.62);
+      box-shadow: 0 0 20px rgba(126, 184, 247, 0.15);
+    }
+
+    @keyframes bob {
+      0%,
+      100% {
+        transform: translate(-50%, 0);
+      }
+      50% {
+        transform: translate(-50%, -10px);
+      }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 112px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 14px;
+      font-size: clamp(2.35rem, 6vw, 4.6rem);
+      letter-spacing: 0;
+    }
+
+    .section-heading h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: min(120px, 56%);
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), rgba(245, 168, 200, 0.55));
+      box-shadow: 0 0 18px rgba(126, 184, 247, 0.34);
+    }
+
+    .section-heading p {
+      max-width: 660px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .glass-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 22px 75px rgba(0, 0, 0, 0.22);
+      transition: border-color var(--ease), box-shadow var(--ease), transform var(--ease), background var(--ease);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(126, 184, 247, 0.26);
+      box-shadow: 0 0 20px rgba(126, 184, 247, 0.15), 0 24px 85px rgba(0, 0, 0, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .daily-card {
+      position: relative;
+      padding: clamp(28px, 5vw, 54px);
+      overflow: hidden;
+    }
+
+    .daily-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -10%;
+      width: 24rem;
+      height: 24rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(126, 184, 247, 0.16), transparent 66%);
+      pointer-events: none;
+    }
+
+    .note-count {
+      position: relative;
+      display: inline-flex;
+      margin-bottom: 22px;
+      padding: 8px 12px;
+      border: 1px solid rgba(245, 168, 200, 0.24);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(245, 168, 200, 0.06);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .daily-note {
+      position: relative;
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--text);
+      font-size: clamp(1.85rem, 4vw, 3.3rem);
+      line-height: 1.22;
+      text-wrap: balance;
+    }
+
+    .action-panel {
+      display: grid;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .soft-button {
+      display: inline-flex;
+      min-height: 50px;
+      width: fit-content;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(126, 184, 247, 0.42);
+      border-radius: 999px;
+      padding: 13px 22px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+      transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease), background var(--ease);
+    }
+
+    .soft-button:hover {
+      border-color: rgba(126, 184, 247, 0.75);
+      background: rgba(126, 184, 247, 0.12);
+      box-shadow: 0 0 20px rgba(126, 184, 247, 0.15), 0 16px 42px rgba(0, 0, 0, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .soft-button.secondary {
+      border-color: rgba(245, 168, 200, 0.36);
+    }
+
+    .message-card {
+      min-height: 150px;
+      padding: 28px;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .message-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--ease), transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+    }
+
+    .secret-card h2 {
+      margin-bottom: 18px;
+    }
+
+    .secret-card p {
+      white-space: pre-wrap;
+      line-height: 1.8;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .letters-archive-heading {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .letter-message-card {
+      min-height: 180px;
+      border-left: 3px solid var(--blue);
+    }
+
+    .letter-message-card p {
+      font-size: clamp(1rem, 2vw, 1.25rem) !important;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .message-card p {
+      font-size: clamp(1.18rem, 2.5vw, 1.65rem);
+      color: var(--text);
+    }
+
+    .affirmation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .affirmation-card {
+      min-height: 210px;
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color var(--ease), box-shadow var(--ease);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .affirmation-card.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .affirmation-card .icon {
+      display: inline-grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+      place-items: center;
+      border: 1px solid rgba(126, 184, 247, 0.2);
+      border-radius: 8px;
+      background: rgba(126, 184, 247, 0.08);
+      font-size: 1.45rem;
+    }
+
+    .affirmation-card p {
+      color: var(--text);
+      font-size: 1.08rem;
+    }
+
+    .letters-shell {
+      padding: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-button {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      transition: color var(--ease), background var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .tab-button:hover,
+    .tab-button.active {
+      color: var(--text);
+      border-color: rgba(126, 184, 247, 0.48);
+      background: rgba(126, 184, 247, 0.12);
+      box-shadow: 0 0 20px rgba(126, 184, 247, 0.15);
+    }
+
+    .letter-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .letter-card {
+      max-height: 350px;
+      overflow: auto;
+      padding: 26px;
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(126, 184, 247, 0.1), rgba(245, 168, 200, 0.055));
+      color: var(--text);
+    }
+
+    .letter-card p {
+      font-size: 1.04rem;
+    }
+
+    .journal-card {
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .journal-note {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      border: 1px solid rgba(126, 184, 247, 0.22);
+      border-radius: 8px;
+      padding: 18px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.055);
+      outline: none;
+      transition: border-color var(--ease), box-shadow var(--ease), background var(--ease);
+    }
+
+    textarea:focus {
+      border-color: rgba(126, 184, 247, 0.72);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 20px rgba(126, 184, 247, 0.15);
+    }
+
+    textarea::placeholder {
+      color: rgba(138, 154, 181, 0.78);
+    }
+
+    .journal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .entries {
+      display: none;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .entries.visible {
+      display: grid;
+    }
+
+    details.entry-card {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    details.entry-card summary {
+      color: var(--text);
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    details.entry-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.entry-card summary::after {
+      content: "+";
+      float: right;
+      color: var(--blue);
+      font-size: 1.2rem;
+    }
+
+    details.entry-card[open] summary::after {
+      content: "-";
+    }
+
+    .entry-text {
+      margin-top: 14px;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    .empty-state {
+      color: var(--muted);
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      padding: 52px 20px 80px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .easter-egg {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      border: 0;
+      padding: 8px;
+      color: var(--text);
+      background: transparent;
+      opacity: 0.2;
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: opacity var(--ease), transform var(--ease), filter var(--ease);
+    }
+
+    .easter-egg:hover {
+      opacity: 0.6;
+      filter: drop-shadow(0 0 12px rgba(126, 184, 247, 0.8));
+      transform: rotate(10deg) scale(1.05);
+    }
+
+    .easter-egg::before {
+      content: "psst...";
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      margin-right: 8px;
+      padding: 5px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(6, 9, 26, 0.82);
+      font-size: 0.75rem;
+      white-space: nowrap;
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: opacity var(--ease);
+      pointer-events: none;
+    }
+
+    .easter-egg:hover::before {
+      opacity: 1;
+    }
+
+    .secret-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(6, 9, 26, 0.78);
+      backdrop-filter: blur(22px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ease);
+    }
+
+    .secret-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .secret-card {
+      width: min(650px, 100%);
+      padding: clamp(28px, 6vw, 54px);
+      text-align: center;
+      transform: translateY(18px) scale(0.97);
+      transition: transform var(--ease);
+    }
+
+    .secret-overlay.visible .secret-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .secret-card h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2.4rem, 8vw, 4.4rem);
+    }
+
+    .secret-card p {
+      margin-bottom: 24px;
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .affirmation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero h1 {
+        min-height: clamp(12.4rem, 34vw, 17rem);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        width: min(100% - 28px, var(--max));
+        padding: 104px 0;
+      }
+
+      .site-nav {
+        top: 10px;
+        width: calc(100% - 16px);
+      }
+
+      .nav-inner {
+        border-radius: 24px;
+      }
+
+      .nav-link {
+        padding: 9px 12px;
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding-inline: 16px;
+      }
+
+      .hero h1 {
+        min-height: 13rem;
+      }
+
+      .affirmation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .affirmation-card {
+        min-height: 168px;
+      }
+
+      .soft-button {
+        width: 100%;
+      }
+
+      .journal-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" aria-hidden="true">
+    <span class="particle" style="--shape:'♡'; --left:3%; --size:15px; --duration:16s; --delay:-4s; --drift:42px; --rotate:-14deg; --color:#7eb8f7; --opacity:.32;"></span>
+    <span class="particle" style="--shape:'✦'; --left:8%; --size:12px; --duration:19s; --delay:-12s; --drift:-34px; --rotate:12deg; --color:#f5a8c8; --opacity:.38;"></span>
+    <span class="particle" style="--shape:'♡'; --left:13%; --size:20px; --duration:22s; --delay:-7s; --drift:58px; --rotate:20deg; --color:#f0eee8; --opacity:.2;"></span>
+    <span class="particle" style="--shape:'✧'; --left:18%; --size:13px; --duration:18s; --delay:-1s; --drift:-44px; --rotate:-8deg; --color:#7eb8f7; --opacity:.34;"></span>
+    <span class="particle" style="--shape:'♡'; --left:23%; --size:17px; --duration:24s; --delay:-16s; --drift:32px; --rotate:22deg; --color:#f5a8c8; --opacity:.28;"></span>
+    <span class="particle" style="--shape:'✦'; --left:29%; --size:11px; --duration:15s; --delay:-8s; --drift:-52px; --rotate:40deg; --color:#7eb8f7; --opacity:.4;"></span>
+    <span class="particle" style="--shape:'♡'; --left:34%; --size:24px; --duration:27s; --delay:-18s; --drift:72px; --rotate:-20deg; --color:#f5a8c8; --opacity:.18;"></span>
+    <span class="particle" style="--shape:'✧'; --left:39%; --size:14px; --duration:20s; --delay:-5s; --drift:-26px; --rotate:12deg; --color:#f0eee8; --opacity:.25;"></span>
+    <span class="particle" style="--shape:'♡'; --left:44%; --size:16px; --duration:17s; --delay:-11s; --drift:50px; --rotate:18deg; --color:#7eb8f7; --opacity:.34;"></span>
+    <span class="particle" style="--shape:'✦'; --left:49%; --size:12px; --duration:23s; --delay:-9s; --drift:-60px; --rotate:-32deg; --color:#f5a8c8; --opacity:.35;"></span>
+    <span class="particle" style="--shape:'♡'; --left:54%; --size:19px; --duration:21s; --delay:-14s; --drift:40px; --rotate:10deg; --color:#f0eee8; --opacity:.2;"></span>
+    <span class="particle" style="--shape:'✧'; --left:59%; --size:13px; --duration:16s; --delay:-3s; --drift:-48px; --rotate:28deg; --color:#7eb8f7; --opacity:.38;"></span>
+    <span class="particle" style="--shape:'♡'; --left:64%; --size:22px; --duration:28s; --delay:-20s; --drift:66px; --rotate:-12deg; --color:#f5a8c8; --opacity:.2;"></span>
+    <span class="particle" style="--shape:'✦'; --left:69%; --size:11px; --duration:18s; --delay:-10s; --drift:-30px; --rotate:18deg; --color:#f0eee8; --opacity:.3;"></span>
+    <span class="particle" style="--shape:'♡'; --left:74%; --size:18px; --duration:20s; --delay:-6s; --drift:54px; --rotate:30deg; --color:#7eb8f7; --opacity:.28;"></span>
+    <span class="particle" style="--shape:'✧'; --left:79%; --size:15px; --duration:25s; --delay:-17s; --drift:-68px; --rotate:-24deg; --color:#f5a8c8; --opacity:.3;"></span>
+    <span class="particle" style="--shape:'♡'; --left:84%; --size:21px; --duration:22s; --delay:-13s; --drift:36px; --rotate:14deg; --color:#f0eee8; --opacity:.18;"></span>
+    <span class="particle" style="--shape:'✦'; --left:89%; --size:13px; --duration:17s; --delay:-2s; --drift:-46px; --rotate:36deg; --color:#7eb8f7; --opacity:.38;"></span>
+    <span class="particle" style="--shape:'♡'; --left:94%; --size:17px; --duration:26s; --delay:-19s; --drift:-58px; --rotate:-18deg; --color:#f5a8c8; --opacity:.26;"></span>
+    <span class="particle" style="--shape:'✧'; --left:97%; --size:12px; --duration:19s; --delay:-15s; --drift:-82px; --rotate:10deg; --color:#7eb8f7; --opacity:.36;"></span>
+    <span class="particle" style="--shape:'♡'; --left:6%; --size:25px; --duration:30s; --delay:-22s; --drift:88px; --rotate:8deg; --color:#f5a8c8; --opacity:.17;"></span>
+    <span class="particle" style="--shape:'✦'; --left:31%; --size:10px; --duration:14s; --delay:-6s; --drift:-70px; --rotate:-16deg; --color:#f0eee8; --opacity:.33;"></span>
+    <span class="particle" style="--shape:'♡'; --left:57%; --size:16px; --duration:18s; --delay:-21s; --drift:78px; --rotate:24deg; --color:#7eb8f7; --opacity:.31;"></span>
+    <span class="particle" style="--shape:'✧'; --left:72%; --size:14px; --duration:24s; --delay:-4s; --drift:-86px; --rotate:-38deg; --color:#f5a8c8; --opacity:.29;"></span>
+  </div>
+
+  <nav class="site-nav" id="siteNav" aria-label="A small map for Nidhi">
+    <div class="nav-inner">
+      <a class="nav-link active" href="#daily">Daily Note 💌</a>
+      <a class="nav-link" href="#low">Feeling Low 🤍</a>
+      <a class="nav-link" href="#smile">Make Me Smile 😊</a>
+      <a class="nav-link" href="#matter">You Matter 🌸</a>
+      <a class="nav-link" href="#letters">Letters 📜</a>
+      <a class="nav-link" href="#journal">Journal ✍️</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-content">
+      <div class="hero-kicker">For Nidhi, whenever the world feels a little too loud</div>
+      <h1><span id="typedGreeting"></span><span class="typing-caret" aria-hidden="true"></span></h1>
+      <p class="hero-subtitle">Open this whenever you need warmth. It was made for you.</p>
+    </div>
+    <a class="scroll-cue" href="#daily" aria-label="Scroll to Nidhi's daily note">↓</a>
+  </header>
+
+  <main>
+    <section class="section reveal" id="daily">
+      <div class="section-heading">
+        <h2>Daily Note 💌</h2>
+        <p>A tiny soft thing for today, chosen fresh each morning for Nidhi.</p>
+      </div>
+      <article class="glass-card daily-card">
+        <div class="note-count" id="noteCount">Note #1 of 30</div>
+        <p class="daily-note" id="dailyNote"></p>
+      </article>
+    </section>
+
+    <section class="section reveal" id="low">
+      <div class="section-heading">
+        <h2>Feeling Low 🤍</h2>
+        <p>For the heavy minutes, the quiet spirals, and the days that need softer hands.</p>
+      </div>
+      <div class="action-panel">
+        <button class="soft-button" id="comfortButton" type="button">I'm feeling low right now...</button>
+        <div class="glass-card message-card" id="comfortCard" aria-live="polite">
+          <p id="comfortMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="smile">
+      <div class="section-heading">
+        <h2>Make Me Smile 😊</h2>
+        <p>Small ridiculous reminders, because Nidhi deserves a grin that sneaks up on her.</p>
+      </div>
+      <div class="action-panel">
+        <button class="soft-button" id="smileButton" type="button">Make me smile 😊</button>
+        <div class="glass-card message-card" id="smileCard" aria-live="polite">
+          <p id="smileMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="matter">
+      <div class="section-heading">
+        <h2>You Matter 🌸</h2>
+        <p>Six little truths, in case nobody has said them clearly enough today.</p>
+      </div>
+      <div class="affirmation-grid" id="affirmationGrid"></div>
+    </section>
+
+    <section class="section reveal" id="letters">
+      <div class="section-heading">
+        <h2>Letters 📜</h2>
+        <p>Real words, written just for you. 💙</p>
+      </div>
+
+      <!-- Random Letter Button -->
+      <div class="action-panel" style="margin-bottom: 56px;">
+        <button class="soft-button" id="letterButton" type="button">Show me a letter 💌</button>
+        <div class="glass-card message-card letter-message-card" id="letterCard" aria-live="polite">
+          <p id="letterMessage"></p>
+        </div>
+      </div>
+
+      <!-- Archive Tabs -->
+      <div class="letters-archive-heading">Old Letters 💌</div>
+      <div class="glass-card letters-shell">
+        <div class="tabs" role="tablist" aria-label="Letters Archive for Nidhi">
+          <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab="caring">Caring 💙</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="playful">Playful 😏</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="comforting">Comforting 🌷</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="special">Special ✨</button>
+        </div>
+        <div class="letter-list" id="letterList"></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="journal">
+      <div class="section-heading">
+        <h2>Journal ✍️</h2>
+        <p>A private corner for feelings, half-thoughts, tiny victories, and anything Nidhi wants to leave here.</p>
+      </div>
+      <div class="glass-card journal-card">
+        <p class="journal-note">This stays only on your device. Completely private. 🔒</p>
+        <textarea id="journalText" placeholder="Write whatever your heart needs to say..."></textarea>
+        <div class="journal-actions">
+          <button class="soft-button" id="saveEntry" type="button">Save Entry 💙</button>
+          <button class="soft-button secondary" id="clearEntry" type="button">Clear</button>
+          <button class="soft-button secondary" id="viewEntries" type="button">View Past Entries</button>
+        </div>
+        <div class="entries" id="entries"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">made with 💙</footer>
+
+  <button class="easter-egg" id="easterEgg" type="button" aria-label="A tiny secret star">✦</button>
+  <div class="secret-overlay" id="secretOverlay" aria-hidden="true">
+    <div class="glass-card secret-card" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+      <h2 id="secretTitle">You found it 💙</h2>
+      <p>Well well… look who found the hidden corner 😌💋✨ Come closer, Baby… this part was quietly waiting only for your pretty little eyes 💙🌙
+
+Sach bataun? Kabhi kabhi tum itni pyari lagti ho na, mann karta hai bas tumhe thoda sa tang karun, tumhari cute si reactions dekhu, aur phir proudly smile karun like — "yeah… she's adorable and she doesn't even know how dangerously lovely she is" 😏💋🌷
+
+Aur ek confession… tumhari softness mujhe weak kar deti hai 😌🤍 Tumhari pyari si smile 😊, tumhari innocent vibes 🌸, aur woh calm warmth jo tum quietly carry karti ho… uff, Baby… that's a beautiful kind of dangerous 💙✨ Jaise chand ki roshni 🌙 jo aankhon ko chubhti nahi… bas dil par utar jaati hai.
+
+Kabhi kabhi honestly mann karta hai tumhare paas baith kar bas tumhe dekhta rahun… thoda tease karun 😏, thoda hasaun 🤭, aur phir ek pyaara sa muahhh 😘💋 quietly steal kar lun… sirf isliye kyunki being this sweet should come with consequences 😌🌷✨
+
+Aur suno… agar kabhi duniya zyada loud ho jaye, log exhausting lagne lage, ya dil heavy feel kare — iss hidden corner mein aa jana 🤍 Yahan ek cheez hamesha milegi:
+someone who thinks you're incredibly special, quietly beautiful, and kissably cute 😘💋💙
+
+Now one thing… Smile zara 😊 Haan, bas aise hi… Damn, Baby… dangerous level cute 😏🌸💋✨</p>
+      <button class="soft-button" id="closeSecret" type="button">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const petNames = ["Rasmalai", "Kaju Katli", "Rasgulla", "Babu", "Gudiya", "Queen", "Princess"];
+
+    const dailyNotes = [ 
+      "Hey Rasmalai 💙\n Aaj ka reminder — chand bhi khoobsurat hai, phool bhi khoobsurat hain… par un dono mein tumhari wali softness kahan 😌🌙🌷 Stay exactly like this, Baby — sweet enough to melt hearts and dangerous enough to quietly steal one 😘💋", 
+"Baby,\n kabhi kabhi lagta hai tumhe banate waqt upar wale ne thoda zyada waqt liya hoga… warna itna soft heart, itni pyari smile aur itni lovely vibes ek hi insaan mein kaise aa sakti hain 😌💙✨", 
+"Hey meri Kaju Katli 💛\n Agar gulab ko bolne ki ability mil jaye, to shayad woh bhi tumhari tareef hi kare 🌹😘 Because some beauty sirf dekhi nahi jaati… mehsoos hoti hai. Aur tum exactly waise hi ho 💙",
+"Aye Baby 😏💋 \n Complaint register karni hai — itna cute hona legal nahi hona chahiye 🤭 Tumhari innocence aur tumhari pyari si smile… honestly, dangerous combination 😘✨",
+"Hey meri Rasmalai 💙 \n Kabhi kabhi lagta hai chand ko dekhkar log bewajah hi itna likhte hain… unhone shayad tumhari aankhen nahi dekhi 😌🌙✨ Unmein ek ajeeb sa sukoon hai — soft, pure, aur quietly beautiful. Stay this lovely always, Baby 😘💋",
+"Hey meri Rasmalai 💙 \n Kabhi kabhi lagta hai chand ko dekhkar log bewajah hi itna likhte hain… unhone shayad tumhari aankhen nahi dekhi 😌🌙✨ Unmein ek ajeeb sa sukoon hai — soft, pure, aur quietly beautiful. Stay this lovely always, Baby 😘💋",
+"Baby 😌💙 \n Aaj bas itna yaad rakhna — tum phoolon jaisi sirf khoobsurat nahi ho 🌷… tum unki tarah softness bhi carry karti ho. Aur sach kahun, duniya ko tum jaise gentle hearts ki bahut zarurat hai 🤍✨",
+"Hey meri Kaju Katli 💛 \n Kabhi kabhi mann karta hai tumhe bas dekhta rahun aur honestly poochun — itna cute hona legal kaise hai? 😏💋 Tumhari smile dangerous level ki pyari hai… quietly heart chura leti hai 😘🌸",
+"Hey Baby 💙 \n Agar subah ki pehli dhoop ko softness mil jaye, aur shaam ke chand ko warmth… to shayad kuch tum jaisa feel ho ☀️🌙✨ Rare, calm, aur dil ko halka kar dene wala 😌🤍",
+"Hey meri Rasgulla 🤍 \n Aaj overthink mat karna. Tumhare dimag ki aadhi stories waise bhi sach nahi hoti 🤭💋 Bas thoda smile karo… warna mujhe officially tumhe tang karne aana padega 😏😘",
+"Baby 🌷💙 \n Sach bataun? Tum un logon mein se ho jinke hone se hi duniya thodi aur soft feel hoti hai 😌✨ Some people shine loudly… tum quietly glow karti ho 🌙🤍",
+"HeyMeri Meri Princess 🍬😘 \n Gulab khoobsurat hai 🌹, chameli mehekti hai 🌼, chand chamakta hai 🌙… par tum mein teeno ki softness ek saath hai 😌💙 Dangerous combo, Baby 💋✨",
+"Hey pretty girl 😏💙 \n Aaj mirror mein dekhna… aur us pyari si smile ko appreciate karna 😊🌸 Kyunki sach mein, woh smile kisi ka bhi heavy day light kar sakti hai 😘💋",
+"Hey My QUEEN 👑💙 \nTumhari simplicity hi tumhari sabse badi beauty hai 😌✨ Aaj kal sab loud hone ki race mein hain… aur tum quietly beautiful ho. That’s rare. That’s powerful 🤍🌙",
+"Baby 😘💋 \n Kabhi kabhi tumhari yaad aise aa jaati hai jaise hawa mein achanak phoolon ki khushboo aa jaye 🌷✨ Soft, unexpected, aur dil ko instantly better feel karwa dene wali 💙",
+"Hey meri Kaju Katli 💛 \n Sach bolun? Agar stars ko choice milti na ⭐✨ to woh bhi tumhari smile ke paas chamakna choose karte 😌💙 Itni warmth aur softness har kisi mein nahi hoti 😘",
+"Hey meri Rasbhari 💙 \n Tumhari eyes mein ek innocence hai jo bilkul subah ki os ki boondon jaisi lagti hai 💧🌸 Pure, fresh, aur quietly magical 😌✨ Please kabhi ye softness mat khona 🤍💋",
+"Baby 😏💋 \n Itni pyari vibes lekar mat ghuma karo… log distract ho jayenge 🤭✨ Aur main? Main to pehle hi officially tumhari cuteness ka victim ho chuka hoon 😌💙😘",
+"Hey Meri sweet si Mithai 🍬💙 \n Tumhari presence loud nahi hai… par dil par effect bahut quietly aur deeply chhod jaati hai 🌙✨ Jaise halki baarish ki khushboo mitti mein utar jaati hai 🌧️🤍",
+"Hey meri Gulab Jamun 🤍😘 \n Aaj ka rule — khud par thoda meharbaan rehna 🌷💙 Tum hamesha sabka soch leti ho… kabhi khud ko bhi utna hi pyaar diya karo 😌✨",
+"Baby 💙 \n Chand raat ko roshan karta hai 🌙, phool bagiche ko 🌸… aur tum? Tum jahan ho, wahan warmth aa jaati hai 😌🤍 Ye gift bahut rare hota hai 😘💋",
+"Hey lovely 😏💋 \n Kabhi kabhi seriously mann karta hai tumse poochun — tumhe pata bhi hai tum kitni kissably cute ho? 🤭😘 Soft warning: being this adorable should come with a fine 💙✨",
+"Hey My Princess 👑💙 \n Tum waise phool jaisi ho jo shor nahi karta… bas khilta hai aur poori hawa ko meheka deta hai 🌷✨ Quiet beauty. Quiet magic. Quiet impact 🤍😌",
+"Baby 🌙💙 \n Agar sukoon ka koi chehra hota na… mujhe lagta hai woh thoda tum jaisa hota 😌✨ Soft eyes, warm heart, aur pyari si smile 😘💋",
+"Hey Baby 😏💋 \n Tumhari cute reactions ka kya karein? 🤭💙 Kabhi kabhi mann karta hai bas tumhe tease karun aur bolun — stop being this adorable, it’s unfair to the rest of the world 😘✨",
+"Hey meri Cutiee 🤍💋 \n Aaj agar mood off ho, to yaad rakhna — bad days temporary hote hain… par tumhari pyari si light permanent hai 🌙✨ Shine softly, Baby 😌💙",
+"Baby 😘🌸 \n Agar hawa ko khushboo mil jaye 🌷, chand ko softness 🌙, aur baarish ko warmth 🌧️… to shayad kuch tum jaisa ban sake 😌💙 Rare soul, truly.",
+"Baby 😏😘 \n Warning: itna lovely rehna band karo… warna ek din seriously tumhe tang karte karte ek bada sa muahhh 💋😘💋 le lunga 🤭💙"
+    ];
+
+    const comfortMessages = [
+      "Hey Rasmalai 🤍 \n Jo bhi aaj tumhare dil ko heavy bana raha hai, usse thodi der ke liye side me rakh do… aur bas ye yaad rakho — tumhe har waqt strong rehne ki zarurat nahi 😌💙 Rest karna bhi bravery hai. Soft hearts jaldi thak jaate hain, Baby 🌷✨",
+      "Aye Mithai 🍬🤍 \n Idhar aao zara… pehle ek tight sa emotional hug 🫂💙, phir deep breath… aur ab suno — bad day tumhara pura story nahi hota. Tum usse bahut zyada beautiful ho, bahut zyada strong ho 😘✨",
+      "Mithai, whatever made you sad today doesn't deserve to win. You do. 💫",
+      "Hey Cutieee 🤍💙 \n Jo bhi aaj tumhare dil ko heavy bana raha hai, usse thodi der ke liye side mein rakh do… aur bas mere liye ek deep breath lo 😌🌷 Tumhe har waqt strong rehne ki zarurat nahi hoti, Baby. Kabhi kabhi soft hearts ko bas thoda sa rest, thoda sa warmth, aur thoda sa pyaar chahiye hota hai 🫂💙✨",
+      "Aye Sweety 🍬🤍 \n Idhar aao zara… pehle ek tight sa emotional hug 🫂💙, phir ek gentle muahhh 😘💋, aur ab suno — jo cheez tumhe abhi hurt kar rahi hai na, woh permanent nahi hai. But tumhari softness, tumhari light, tumhara beautiful heart — woh permanent hai 🌙✨ Stay with yourself, Lovely 🤍",
+      "Hey Lovely 🌷💙 \n Aaj agar rona aa raha hai, to ro lo… agar chup rehna hai, to chup reh lo… agar bas letna hai aur kuch nahi karna, to woh bhi okay hai 😌🤍 Healing loud nahi hoti, Baby — kabhi kabhi woh bas quietly hoti hai, bilkul tumhari tarah 🌙💋",
+      "Meri Pyari Rasmalai 🍮🤍 \n Listen to me carefully — tum thaki hui ho sakti ho, confused ho sakti ho, upset ho sakti ho… but tum broken nahi ho 💙✨ Bad days tumhari identity nahi hain. Tum phoolon ki tarah ho 🌸 — kabhi kabhi murjha jaate hain, par phir wahi phool dobara aur khoobsurat khilte hain 😘🌷",
+      "Sweetheart 😌💙 \n Kabhi kabhi duniya zyada loud ho jaati hai, aur tumhara soft sa dil us noise se overwhelm ho jata hai 🤍🌙 Aise waqt mein bas ye yaad rakhna — tumhara gentle hona weakness nahi, gift hai. Aur honestly? Ye gift tum par dangerously beautiful lagta hai 😘💋✨",
+      "Hey Angel 🌸🤍 \n Aaj kuch mat socho. Bas paani piyo 💧, thoda sa rest lo 🛏️, aur apne aap se softly baat karo 💙 Tum apne upar bahut hard ho jaati ho, Cutieee… jabki tum deserve karti ho ki tumhe bhi utni hi kindness mile jitni tum sabko deti ho 😌🌷💋",
+      "Meri Lovely Girl 💙🤍 \n Jo bhi tum feel kar rahi ho, usse feel karne do… emotions ko fight mat karo 😌✨ Dard ko bhi kabhi kabhi bas gently pass hone dena chahiye 🌙 Aur haan… ye bhi yaad rakhna — ek insaan hai jo dil se chahta hai ki tum phir se smile karo 😊💋, kyunki tumhari smile duniya ko thoda aur beautiful bana deti hai 🌸💙",
+      "Aye Pretty Soul 🌷🤍 \n Aaj tumhe bas ye sunna chahiye — you are doing better than you think 💙✨ Tum quietly bahut kuch handle karti ho, aur har baar tootne ke bajaye thoda aur strong hokar nikalti ho 😌🌙 Mujhe tum par genuinely proud feel hota hai, Sweety",
+      "Hey Babycakes 😘🤍 \n Overthinking band karo zara 😌💙 Tumhara dimag kabhi kabhi stories likh deta hai jo reality hoti hi nahi 🤭🌷 Jo log tumse pyaar karte hain, care karte hain, unke dil mein tumhari jagah fixed hai 🌙✨ So soften those shoulders, breathe slowly… aur thoda sa smile kar do mere liye 😊💋",
+      "Meri Softie 💙🌸 \n Agar aaj sab kuch heavy lag raha hai, to bas aankhen band karo aur imagine karo — ek calm si raat 🌙, halki hawa 🌷, phoolon ki khushboo 🌸, aur koi softly tumse keh raha ho: It’s okay, Lovely… tum safe ho, tum loved ho, aur tum akeli nahi ho 🤍💋 Bas isi feeling mein thodi der rehna, Cutieee 😌💙✨"
+    ];
+
+    const smileMessages = [
+      "Hey meri Rasmalai, Chalo Hum do se teen ho jaye??😘🤍",
+      "Kaju Katli, you're literally so cute it should be illegal. Please report yourself. 🚔",
+      "Hey Sweety 🍬😘 \n Breaking news 📰💙 — itna cute hona ab legally questionable ho gaya hai 🤭✨ Court ne order diya hai ki tum turant ek pyari si smile karo… warna punishment mein ek bada sa muahhh 💋😘💋 milega 😏🌸",
+"Lovely 😌💙 \n Mujhe ek serious complaint file karni hai 🤭💋 Tumhari aankhon mein itna sukoon kyun hai, smile mein itni sweetness kyun hai, aur reactions itne adorable kyun hain? 🌷✨ Matlab, insaan ho ya secretly kisi poet ki favorite line? 😏😘",
+"Hey Babycakes 😘💙 \n Aaj mirror ko thank you bolna 😌🌸 Roz itni pretty face ko dekhna easy kaam nahi hota 🤭💋 Aur haan… mirror se kehna thoda humble rahe, zyada admire na kare 😏✨",
+"Hey Pretty Girl 😏💋 \n Ek warning — itna adorable react mat kiya karo 🤭💙 Kabhi kabhi mann karta hai bas tumhe tease karun, hasaun, aur phir proudly bolun — “haan, ye smile maine laayi hai” 😌🌸😘",
+"Cutieee 🌷💙 \n Tumhare liye ek fact — agar butterflies 🦋 tumhe dekhen, woh bhi thoda blush kar jayengi 🤭💋 Aur agar chand tumhe dekhe 🌙, woh bole — “okay, tonight she wins.” 😏😘✨",
+"Aye Softie 😌💙 \n Kabhi kabhi lagta hai tumhe banate waqt upar wale ne checklist banayi hogi — \n Cute? ✅ \n Sweet? ✅ \n Pretty? ✅ \n Soft heart? ✅ \n Dangerously lovable? ✅😏💋 \n Aur phir bola hoga — perfect, send her down 🤭🌷",
+"Hey Lovely Girl 💙😘 \n Confession time 😌💋 — jab tum smile karti ho na, dil quietly bolta hai… “bas, isi smile ke liye duniya se lad liya jaye” 🤭🌸✨ Aur phir second thought aata hai — “ya phir is smile ka ek kiss tax le liya jaye” 😏💋💙",
+"Hey meri Cutie pie, \n Chand bhi thoda jealous ho jaye, \n phool bhi thoda sharma jaye 🌷😌 \n jab tum hasi na Baby… \n sach bolun, dil bas tum par hi aa jaye 😘💋✨",
+"Hey My Love, \n Tumhe dekhkar ek hi thought aata hai — \n itna pretty hona normal kaise ho sakta hai? 😌💋 \n Phoolon mein softness hoti hai, chand mein noor hota hai 🌙🌷 \n par dono ko mila do… tab jaakar thoda sa tum jaisa feel hota hai 😘✨🤍"
+    ];
+
+    const affirmations = [
+      { icon: "🌷", text: "You are growing beautifully, even on quiet days. Lovely, har din loud progress hona zaruri nahi 😌💙 Phool bhi ek din mein nahi khilte 🌷✨ Tum quietly bloom kar rahi ho — softly, gracefully, aur apne beautiful pace par. Trust your journey, Cutieee 🤍" },
+      { icon: "💙", text: "Your softness is not weakness. It is your superpower. Sweety, duniya tough hona sikhati hai… par tumhara gentle heart tumhari strength hai 😌💙 Jahan tum care deti ho, wahan warmth reh jaati hai. Not everyone can make hearts feel safe — you do 🤍✨" },
+      { icon: "✨", text: "You deserve the same love you give so easily. Pretty soul ✨💙 Tum sabko kindness deti ho, sabka soch leti ho… kabhi khud ko bhi usi softness se hold kiya karo 😌🌷 You deserve care, peace, and beautiful things too, Baby 🤍." },
+      { icon: "🌸", text: "Being exactly yourself is already enough. Cutieee 🌸💙 Tumhe kisi aur jaisa banne ki zarurat nahi. Tumhara simple hona, pure heart, aur pyara sa nature hi tumhari beauty hai 😌✨ Jo tum naturally ho… wahi bahut special hai 🤍" },
+      { icon: "💫", text: "Bad days pass. Your light stays. Lovely 💫💙 Aaj heavy lag raha ho sakta hai… kal halka lagega 😌🌷 Clouds chand ko thodi der ke liye chhupa sakte hain 🌙… uski roshni ko nahi. Waise hi tumhari light bhi permanent hai 🤍✨" },
+      { icon: "🤍", text: "You matter more than you realize. Rasmalai 🤍💙 Kabhi kabhi hum khud nahi samajh paate ki hum kisi ki life mein kitni warmth le aate hain 😌🌸 But trust me — tum jahan ho, wahan life thodi aur soft feel hoti hai. And that is beautiful ✨" }
+    ];
+
+    const letters = [
+      "Main tumhe bahut value karta hoon 🤍 Tum sirf meri life ka ek hissa nahi ho, tum un rare logon mein se ho jinke liye dil mein naturally softness aa jati hai 🌷✨ Tumhari simplicity, tumhara dil, tumhara innocent sa nature, aur jis sincerity se tum kisi bond ko nibhana chahti ho… ye sab cheezein mujhe genuinely bahut pasand hain 🫶💙 Aaj kal duniya mein log bahut complicated hote ja rahe hain, par tum mein ek clean honesty hai, aur wahi tumhe alag banati hai 😌🌙 Mujhe tumhari smile pasand hai 😊, tumhara cute sa react karna pasand hai 🤭, tumhara simple hona pasand hai, aur sabse zyada tumhara dil pasand hai, jo fake nahi hai, jo jaisa feel karta hai waisa hi hota hai 🤍✨ Tumhare andar ek softness hai jo bahut rare hoti hai, aur ek warmth hai jo kisi ka bhi heavy din halka kar sakti hai 🌸💞 Sach kahun, tum beautiful sirf dikhne mein nahi ho… tum beautiful feel hoti ho 💙 Ye cheez bahut kam logon mein hoti hai. Kabhi kabhi seriously mann karta hai tumhe bas dekhta rahun aur bolun, “Yaar, tum itni pyari kaise ho sakti ho?” 😌😘 Tumhari eyes mein innocence hai, tumhari vibes mein comfort hai, aur tumhare cute reactions… uff… dangerous level ka adorable combo hai 🤭💙✨ Kabhi kabhi bas mann karta hai tumhe bas hasaun, aur bolun, “Please aisi hi rehna… duniya ko tum jaise soft hearts ki zarurat hai” 😘🌷 So please… jo bhi maine bola usse apne dil par weight mat lena 🤍 Main bas honest hona chahta tha, tumhe hurt nahi. Mere liye tumhari peace bahut important hai 💙 Aur sach ye hai, I really like you, I deeply care for you, aur tum meri life ki un logon mein se ho jinke liye dil hamesha accha hi chahega 🫶✨ Isliye bas smile karo thoda 😊, apna khayal rakho, aur yaad rakho, tum genuinely special ho, exactly the way you are 💙🌙🌸",
+      "Itni sweet, itni soft, aur itni pyari ki kabhi kabhi bas dil karta hai tumhe thoda sa tang karun, hasaun, aur ek bada sa pyaar bhara muahhh 😘💋😘 bhej doon 🤭✨ Stay this lovely always, Baby 🌷💞 Aur haan… smile karte rehna, kyunki tumhari smile seriously dil ko sukoon deti hai 😊💙 Stay this lovely, this charming, and a little bit dangerously sexy baby… just the way you are 😘🌷🔥 I love you, meri rasmalai 😌💙💋 I love you soooo muchhhhh MUHHH 😘😘🥰🥰🥰🥰",
+      "You know, ek baat honestly bolun 💙✨ Tum meri life mein un logon mein se ho jinke liye dil se sirf accha hi sochta hoon. Main genuinely chahta hoon ki tum hamesha khush raho, smile karo 😊, aur life tumhe woh sab de jo tum deserve karti ho peace, love, respect, success, sab kuch. Mujhe tumse kuch chahiye nahi in return, bas itna ki jab bhi tum thoda low feel karo, yaad rakhna ki ek insaan hai jo tumhari khushi ko dil se important maanta hai 🤍🌷 Aur haan, tumhari ek cute si habit hai bina kuch special kiye bhi dimag mein chali aati ho 😌💭❤️ Kabhi smile yaad aa jaati hai, kabhi baatein, kabhi tumhara innocent way of being yourself. Sach kahun to tumhare liye jo care feel karta hoon na, woh bahut pure hai… bas mann karta hai ki life tumhare saath hamesha gentle ho 🌙✨ Aur agar kabhi life thodi tough ho, to yaad rakhna main hoon, hamesha sunne ke liye, hasane ke liye, aur zarurat padi to thoda tang karne ke liye bhi 😏💞 Aur ek chhoti si baat… itni cute mat hua karo yaar 😌🫶 warna kabhi sach mein milkar handshake ki jagah kisses 😘 and hugs demand kar dunga 😜🤭❤️ But seriously smile kar do thoda, tumhari smile duniya ko thoda aur beautiful bana deti hai 🌸😊💙",
+      "Kabhi kabhi dil karta hai ki jo feel karta hoon, woh bina soche samjhe seedha tum tak pahunch jaye 💙✨ Isliye aaj bas itna kehna hai — tum meri life ki un rare logon mein se ho jinke liye dil mein naturally respect, care aur ek alag si softness aa jati hai 🌷🤍 Tumhari simplicity, tumhara pure heart, tumhara innocent way of being yourself… ye sab cheezein bahut beautiful hain. Aur sach kahun, duniya mein bahut log milte hain, par tum jaisi warmth aur sachchai bahut kam milti hai 😌💞 Mujhe tumhari ek baat sabse zyada pasand hai — tumhara dil 🫶💙 Tum jis tarah kisi bond ko nibhana chahti ho, jis tarah trust karti ho, aur jis tarah apno ko importance deti ho… woh priceless hai 🌙✨ Tum shayad realize bhi nahi karti, par tumhari presence kisi ke din ko genuinely better bana sakti hai 😊🌸 Tumhari smile mein softness hai, tumhari baaton mein comfort hai, aur tumhari vibes mein woh peace hai jo dil ko sukoon deta hai 🤍💋 Aur ek baat jo shayad main zyada bolta nahi — main genuinely chahta hoon ki life tumhe bahut khush rakhe 💙🌷 Jo bhi tum deserve karti ho — peace, love, respect, success, beautiful memories — sab mile. Jab bhi tum low feel karo, kabhi ye mat sochna ki tum akeli ho 🫂🤍 Ek insaan hai jo dil se chahta hai ki tum hamesha smile karo, khud par trust rakho, aur life ko khulkar jeeyo 😊✨ Tumhari khushi important hai. Tumhara safe feel karna important hai. Tumhara smile karna bahut important hai 😘🌸 Aur haan… thoda flirt karne do 😏💋 Itni pyari mat hua karo yaar… kabhi kabhi tumhari cuteness aur innocent reactions dekhkar mann karta hai bas tumhe thoda sa tang karun, hasaun, aur ek cute sa forehead kiss emoji bhejkar bolun — “Stay this lovely always” 😌😘💞 Kyunki honestly, tumhari softness aur sweetness is duniya ki un cheezon mein se hai jo protect karne layak hoti hain 🌷🤍✨ Bas ek promise-type baat samajh lo — main tumse kabhi kuch force nahi karunga, kabhi tumhari peace disturb nahi karunga, aur hamesha ye chahunga ki tum apni life ka best version bano 💙🌙 Main chahta hoon tum grow karo, khush raho, confident raho, aur hamesha wahi beautiful soul bani raho jo ho 🫶✨ Tum jaisi ho, waise hi bahut special ho — aur ye baat kabhi mat bhoolna 😌🌸💋 Ab ek kaam karo… thoda smile karo 😊💙 Kyunki jab tum smile karti ho na… sach mein lagta hai duniya thodi aur gentle ho gayi 🌷😘✨",
+      "Kabhi kabhi lagta hai tumhe pata hi nahi tum kitni pretty ho. Tumhari smile ka ek alag hi effect hai soft, peaceful, aur dil ko instantly happy kar dene wala 😊🌸 Tumhari eyes mein ek innocence hai jo rare hoti hai, aur tumhara cute sa reaction… uff… woh to honestly dangerous level ka adorable hai 😌😘 Agar beauty ka meaning “dekhkar dil ko sukoon milna” hai, then trust me tum beautiful ho, bahut zyada 💞✨ Mujhe tumhari ek aur baat bahut pasand hai tumhara dil 🫶💙 Tum jis sincerity se feel karti ho, jis honesty se apna trust deti ho, aur jis tarah kisi connection ko nibhana chahti ho… woh priceless hai 🌙🤍 Aaj kal duniya mein log temporary hote ja rahe hain, par tum mein permanence feel hoti hai a kind of comfort jahan bas mann karta hai ki tum hamesha khush raho, safe raho, aur life tumhe gently hold kare 🌷💋 Aur ek confession… tumhari yaad bahut unexpectedly aa jati hai 😌💭💞 Kabhi koi song sunke, kabhi koi random moment mein, kabhi bina reason hi. Phir bas mann karta hai tumse baat karun, tumhari voice sunun, ya tumhe hasata rahun 😄🫂💋 Aur honestly, agar kabhi tum saamne hoti na, to shayad main bas ek second ke liye tumhe dekhkar smile karta aur bolta “Yaar, tum real mein itni cute kaise ho?” 😏😘✨ Please ek cheez hamesha yaad rakhna 💙🌸 tum bahut valuable ho. Tumhara smile, tumhari peace, tumhari feelings, tumhare dreams sab matter karte hain 🤍✨ Apne aap ko kabhi kam mat samajhna. Jo insaan itna accha heart rakhta ho, woh duniya ki bahut achhi cheezein deserve karta hai 🫶🌙 Aur jab bhi tum low feel karo, bas yaad karna ki ek insaan hai jo dil se chahta hai ki tumhari life mein light hi light ho 😊💞 Aur last mein… ek playful warning 😌💋 Itni charming mat hua karo yaar 😏🌷 Tumhari soft vibe, cute reactions, aur woh pyara sa nature… kisi ka bhi dil quietly capture kar sakta hai 🤭😘 Kabhi kabhi seriously mann karta hai tumhe ek cute sa forehead kiss emoji bhejkar bolun  “Stay this lovely always” 😘💋✨ Ab bas ek smile de do 😊🫶 because when you smile, sach mein lagta hai duniya thodi aur beautiful ho gayi 💙🌸",
+      "Sach bolun… tumhare baare mein jitna sochta hoon, utna hi feel hota hai ki tum waise hi insaan ho jinke liye dil naturally soft ho jata hai 💙✨ Tumhari simplicity, tumhara innocent way of talking, aur tumhara genuinely pure heart ye sab milkar tumhe alag bana deta hai 🌷😌 Tum crowd mein khadi ho, tab bhi jo cheez sabse pehle notice hogi, woh tumhari beauty se bhi pehle tumhari warmth hogi 🤍💫 Aur haan… thoda flirt karne do 😏💋 Hey Lovely 💙 Bas dil ki ek simple si baat kehni thi… kabhi kabhi sochta hoon ki tum meri life mein itni naturally special kaise ban gayi 😌🌷 Tumse baat karna kabhi effort nahi lagta, balki din ka woh hissa lagta hai jahan dil thoda halka ho jata hai, thoda smile kar leta hai, aur thoda sa sukoon mil jata hai 🤍✨ Tumhari simplicity, tumhara seedha sa dil, tumhara innocent way of talking, aur tumhara woh soft nature… sach kahun, ye sab cheezein quietly dil mein jagah bana leti hain 💙 Mujhe tumhari ek baat sabse zyada pasand hai — tum fake nahi ho 😌🌸 Jo feel karti ho, waise hi rehti ho. Aaj kal duniya mein log mask pehen kar ghoomte hain, par tum mein ek clean honesty hai… aur wahi tumhe alag banati hai 🌙🤍 Tumhari pyari si smile 😊, tumhare cute reactions 🤭💋, aur kabhi kabhi tumhara thoda sa nakhra 😏… uff, dangerous combo hai Baby 😘✨ Itna adorable hona honestly unfair hai. Aur ek baat… jab bhi life heavy lagti hai, ya mind bahut noisy ho jata hai, tab kabhi kabhi bas tumhari yaad aa jaati hai 😌💙 Shayad isliye kyunki tumhari vibe mein ek warmth hai — jaise thandi raat mein halki si chaandni 🌙✨ ya subah ki fresh hawa mein phoolon ki mehak 🌷🤍 Soft, calm, aur dil ko better feel karwa dene wali. Tum waise logon mein se ho jinke hone se hi duniya thodi aur gentle lagne lagti hai 💙 Bas ek cheez hamesha yaad rakhna — tum bahut special ho, exactly the way you are 🤍🌸 Khud ko kabhi kam mat samajhna. Tumhara dil beautiful hai, tumhari softness beautiful hai, aur tumhari presence bhi beautiful hai 😌💋 Aur haan… thoda sa flirt to banta hai 😏 Itni pyari mat hua karo yaar… kabhi kabhi seriously mann karta hai tumhe bas dekhta rahun, tease karun, aur ek bada sa muahhh 😘💋 dekar bolun — stay this lovely always, Baby 💙✨ Take care, Cutieee 🌷🤍 Aur smile karte rehna… tum par bahut achhi lagti hai 😊💋"
+    ];
+
+    const archiveLetters = {
+      caring: [
+        "Dear Rasmalai, I don't say things I don't mean. So when I say you matter — hold onto that. Let it sit beside you on the days when your own mind tries to be loud. You are cared for in ways that do not need performance, proof, or perfection."
+      ],
+      playful: [
+        "Okay Kaju Katli, I need you to stop being so effortlessly likeable because it's genuinely inconvenient for everyone around you. Some of us are trying to act normal, and then you appear with your whole adorable personality and ruin the plan."
+      ],
+      comforting: [
+        "Hey. It's okay. I know today felt heavy. But you carried it anyway. That's who you are. Not because you should have to be strong all the time, but because even when you wobble, there is still something brave in you that keeps choosing the next breath."
+      ],
+      special: [
+        "There are some people who make the world feel warmer just by being in it. You're one of them. Not because you try to be magical, but because you notice, you care, you feel deeply, and you bring a softness that stays with people."
+      ]
+    };
+
+    let easterEggClicks = 0;
+
+    const randomPetName = () => petNames[Math.floor(Math.random() * petNames.length)];
+    const injectPetName = (message) => message.replaceAll("[petName]", randomPetName());
+    const randomFrom = (items) => injectPetName(items[Math.floor(Math.random() * items.length)]);
+
+    const typedGreeting = document.getElementById("typedGreeting");
+    const greetingText = `Hey ${randomPetName()} 💙 — this is your safe place.`;
+    let greetingIndex = 0;
+
+    function typeGreeting() {
+      typedGreeting.textContent = greetingText.slice(0, greetingIndex);
+      greetingIndex += 1;
+
+      if (greetingIndex <= greetingText.length) {
+        window.setTimeout(typeGreeting, 48);
+      }
+    }
+
+    function setDailyNote() {
+      const date = new Date();
+      const dayNumber = Math.floor(date.getTime() / 86400000);
+      const noteIndex = dayNumber % dailyNotes.length;
+      const noteNumber = (dayNumber % 30) + 1;
+
+      document.getElementById("dailyNote").textContent = injectPetName(dailyNotes[noteIndex]);
+      document.getElementById("noteCount").textContent = `Note #${noteNumber} of 30`;
+    }
+
+    function showGeneratedMessage(button, card, output, messages, nextText) {
+      output.textContent = randomFrom(messages);
+      button.textContent = nextText;
+      card.classList.remove("visible");
+
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => card.classList.add("visible"), 30);
+      });
+    }
+
+    function renderLetters(tabName) {
+      const letterList = document.getElementById("letterList");
+      letterList.innerHTML = "";
+
+      archiveLetters[tabName].forEach((letter) => {
+        const card = document.createElement("article");
+        card.className = "letter-card";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = injectPetName(letter);
+        card.appendChild(paragraph);
+        letterList.appendChild(card);
+      });
+    }
+
+    function renderAffirmations() {
+      const affirmationGrid = document.getElementById("affirmationGrid");
+      affirmationGrid.innerHTML = "";
+
+      affirmations.forEach((affirmation, index) => {
+        const card = document.createElement("article");
+        card.className = "glass-card affirmation-card";
+        card.style.setProperty("--delay", `${index * 80}ms`);
+
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = affirmation.icon;
+
+        const text = document.createElement("p");
+        text.textContent = injectPetName(affirmation.text);
+
+        card.append(icon, text);
+        affirmationGrid.appendChild(card);
+      });
+    }
+
+    function getJournalEntries() {
+      try {
+        return JSON.parse(localStorage.getItem("nidhijournal")) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveJournalEntries(entries) {
+      localStorage.setItem("nidhijournal", JSON.stringify(entries));
+    }
+
+    function renderJournalEntries() {
+      const entriesContainer = document.getElementById("entries");
+      const entries = getJournalEntries();
+      entriesContainer.innerHTML = "";
+
+      if (!entries.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "No saved entries yet. This space is waiting quietly.";
+        entriesContainer.appendChild(empty);
+        return;
+      }
+
+      entries.forEach((entry, index) => {
+        const details = document.createElement("details");
+        details.className = "entry-card";
+        if (index === 0) {
+          details.open = true;
+        }
+
+        const summary = document.createElement("summary");
+        summary.textContent = entry.date;
+
+        const text = document.createElement("p");
+        text.className = "entry-text";
+        text.textContent = entry.text;
+
+        details.append(summary, text);
+        entriesContainer.appendChild(details);
+      });
+    }
+
+    function initJournal() {
+      const journalText = document.getElementById("journalText");
+      const entriesContainer = document.getElementById("entries");
+      const viewButton = document.getElementById("viewEntries");
+
+      document.getElementById("saveEntry").addEventListener("click", () => {
+        const text = journalText.value.trim();
+        if (!text) {
+          journalText.focus();
+          return;
+        }
+
+        const entries = getJournalEntries();
+        const date = new Intl.DateTimeFormat(undefined, {
+          dateStyle: "medium",
+          timeStyle: "short"
+        }).format(new Date());
+
+        entries.unshift({ date, text });
+        saveJournalEntries(entries);
+        journalText.value = "";
+        renderJournalEntries();
+        entriesContainer.classList.add("visible");
+        viewButton.textContent = "Hide Past Entries";
+      });
+
+      document.getElementById("clearEntry").addEventListener("click", () => {
+        journalText.value = "";
+        journalText.focus();
+      });
+
+      viewButton.addEventListener("click", () => {
+        const isVisible = entriesContainer.classList.toggle("visible");
+        if (isVisible) {
+          renderJournalEntries();
+        }
+        viewButton.textContent = isVisible ? "Hide Past Entries" : "View Past Entries";
+      });
+    }
+
+    function initNavigation() {
+      const nav = document.getElementById("siteNav");
+      const navLinks = [...document.querySelectorAll(".nav-link")];
+      const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href")));
+
+      window.addEventListener("scroll", () => {
+        nav.classList.toggle("visible", window.scrollY > window.innerHeight * 0.55);
+      }, { passive: true });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.forEach((item) => item.classList.remove("active"));
+          link.classList.add("active");
+        });
+      });
+
+      const activeObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          const activeLink = navLinks.find((link) => link.getAttribute("href") === `#${entry.target.id}`);
+          if (activeLink) {
+            navLinks.forEach((item) => item.classList.remove("active"));
+            activeLink.classList.add("active");
+          }
+        });
+      }, { rootMargin: "-36% 0px -54% 0px", threshold: 0.01 });
+
+      sections.forEach((section) => activeObserver.observe(section));
+    }
+
+    function initRevealAnimations() {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll(".reveal, .affirmation-card").forEach((element) => {
+        revealObserver.observe(element);
+      });
+    }
+
+    function initTabs() {
+      const tabButtons = [...document.querySelectorAll(".tab-button")];
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          tabButtons.forEach((item) => {
+            item.classList.remove("active");
+            item.setAttribute("aria-selected", "false");
+          });
+
+          button.classList.add("active");
+          button.setAttribute("aria-selected", "true");
+          renderLetters(button.dataset.tab);
+        });
+      });
+
+      renderLetters("caring");
+    }
+
+    function initEasterEgg() {
+      const egg = document.getElementById("easterEgg");
+      const overlay = document.getElementById("secretOverlay");
+      const close = document.getElementById("closeSecret");
+
+      egg.addEventListener("click", () => {
+        easterEggClicks += 1;
+
+        if (easterEggClicks >= 3) {
+          overlay.classList.add("visible");
+          overlay.setAttribute("aria-hidden", "false");
+          easterEggClicks = 0;
+        }
+      });
+
+      close.addEventListener("click", () => {
+        overlay.classList.remove("visible");
+        overlay.setAttribute("aria-hidden", "true");
+        egg.focus();
+      });
+
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {
+          overlay.classList.remove("visible");
+          overlay.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          overlay.classList.remove("visible");
+          overlay.setAttribute("aria-hidden", "true");
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      typeGreeting();
+      setDailyNote();
+      renderAffirmations();
+      initNavigation();
+      initRevealAnimations();
+      initTabs();
+      initJournal();
+      initEasterEgg();
+
+      document.getElementById("letterButton").addEventListener("click", (event) => {
+        showGeneratedMessage(
+          event.currentTarget,
+          document.getElementById("letterCard"),
+          document.getElementById("letterMessage"),
+          letters,
+          "Show another letter 💌"
+        );
+      });
+
+      document.getElementById("comfortButton").addEventListener("click", (event) => {
+        showGeneratedMessage(
+          event.currentTarget,
+          document.getElementById("comfortCard"),
+          document.getElementById("comfortMessage"),
+          comfortMessages,
+          "Read another 🤍"
+        );
+      });
+
+      document.getElementById("smileButton").addEventListener("click", (event) => {
+        showGeneratedMessage(
+          event.currentTarget,
+          document.getElementById("smileCard"),
+          document.getElementById("smileMessage"),
+          smileMessages,
+          "Make me smile again 😊"
+        );
+      });
+    });
+  </script>
+</body>
+</html>
